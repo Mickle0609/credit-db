@@ -15,7 +15,7 @@ import psycopg
 CSV_PATH = Path(__file__).resolve().parent.parent / "data" / "raw" / "SBAnational.csv"
 CONN = os.environ.get(
     "CREDIT_DB",
-    "host=localhost port=5432 dbname=credit_db user=postgres password=postgres",
+    "host=localhost port=5433 dbname=credit_db user=postgres password=postgres",
 )
 
 # Столбцы в том же порядке, что и в CSV, имена приведены к нижнему регистру

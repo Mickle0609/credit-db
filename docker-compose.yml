@@ -2,6 +2,8 @@
 # Запуск:     docker compose up -d
 # Остановка:  docker compose stop
 # Данные хранятся в томе pgdata и не пропадают при остановке контейнера.
+name: credit-db
+
 services:
   db:
     image: postgres:16
@@ -18,8 +20,9 @@ services:
       - shared_preload_libraries=pg_stat_statements
       - -c
       - pg_stat_statements.track=all
+    # Снаружи база доступна на порту 5433, чтобы не конфликтовать с другими PostgreSQL на 5432
     ports:
-      - "5432:5432"
+      - "5433:5432"
     volumes:
       - pgdata:/var/lib/postgresql/data
 
