@@ -1,0 +1,27 @@
+# PostgreSQL 16 для курсовой работы.
+# Запуск:     docker compose up -d
+# Остановка:  docker compose stop
+# Данные хранятся в томе pgdata и не пропадают при остановке контейнера.
+services:
+  db:
+    image: postgres:16
+    container_name: credit_db
+    environment:
+      POSTGRES_DB: credit_db
+      POSTGRES_USER: postgres
+      # Пароль только для локальной учебной базы, в реальном проекте его не хранят в репозитории
+      POSTGRES_PASSWORD: postgres
+    # pg_stat_statements нужен для статистики запросов (этап 4)
+    command:
+      - postgres
+      - -c
+      - shared_preload_libraries=pg_stat_statements
+      - -c
+      - pg_stat_statements.track=all
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+volumes:
+  pgdata:
