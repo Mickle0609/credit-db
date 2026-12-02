@@ -5,5 +5,8 @@ data/raw/
 .venv/
 __pycache__/
 
+# Личные заметки к защите
+заметки_к_защите.md
+
 # Выгрузки, которые создаёт db_access.py
 data/export/
